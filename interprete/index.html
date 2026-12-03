@@ -1,0 +1,132 @@
+---
+layout: null
+permalink: /interprete/
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Interprète · Interpreter</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #f7f7f5; --fg: #1a1a1a; --muted: #6b6b6b; --accent: #2563eb; --card: #fff; --border: #e2e2e2; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #111; --fg: #f2f2f2; --muted: #9a9a9a; --accent: #60a5fa; --card: #1c1c1c; --border: #2c2c2c; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif; display: flex; flex-direction: column; align-items: center; padding: 32px 20px; }
+    .interpreter { width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: center; gap: 28px; flex: 1; justify-content: center; }
+    .interpreter__icon { font-size: 56px; line-height: 1; }
+    .interpreter__message { font-size: clamp(26px, 7vw, 38px); line-height: 1.3; font-weight: 600; text-align: center; margin: 0; }
+    .interpreter__play { width: 96px; height: 96px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 40px; cursor: pointer; display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+    .interpreter__play:active { transform: scale(.96); }
+    .interpreter__play[hidden] { display: none; }
+    .interpreter__langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+    .interpreter__lang { border: 1px solid var(--border); background: var(--card); color: var(--fg); border-radius: 999px; padding: 8px 14px; font-size: 15px; cursor: pointer; }
+    .interpreter__lang--active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="interpreter">
+    <div class="interpreter__icon" aria-hidden="true">🗣️</div>
+    <p class="interpreter__message" id="message"></p>
+    <button class="interpreter__play" id="play" type="button" aria-label="Écouter">▶︎</button>
+    <nav class="interpreter__langs" id="langs" aria-label="Langues"></nav>
+  </main>
+  <script>
+    (function () {
+      var MESSAGES = {
+        fr: { name: "Français", text: "Besoin d'un interprète ? N'hésitez pas à en solliciter un auprès du secrétariat." },
+        en: { name: "English", text: "Need an interpreter? Please feel free to request one at the front desk." },
+        es: { name: "Español", text: "¿Necesita un intérprete? No dude en solicitarlo en la secretaría." },
+        pt: { name: "Português", text: "Precisa de um intérprete? Não hesite em solicitá-lo na secretaria." },
+        it: { name: "Italiano", text: "Ha bisogno di un interprete? Non esiti a richiederlo alla segreteria." },
+        de: { name: "Deutsch", text: "Brauchen Sie einen Dolmetscher? Wenden Sie sich gerne an das Sekretariat." },
+        nl: { name: "Nederlands", text: "Heeft u een tolk nodig? Vraag er gerust een aan bij het secretariaat." },
+        pl: { name: "Polski", text: "Potrzebują Państwo tłumacza? Prosimy zgłosić się do sekretariatu." },
+        ro: { name: "Română", text: "Aveți nevoie de un interpret? Nu ezitați să solicitați unul la secretariat." },
+        sq: { name: "Shqip", text: "Keni nevojë për një përkthyes? Mos hezitoni ta kërkoni në sekretari." },
+        ru: { name: "Русский", text: "Вам нужен переводчик? Обратитесь, пожалуйста, в секретариат." },
+        uk: { name: "Українська", text: "Вам потрібен перекладач? Звертайтеся, будь ласка, до секретаріату." },
+        tr: { name: "Türkçe", text: "Tercümana mı ihtiyacınız var? Sekreterlikten talep etmekten çekinmeyin." },
+        ar: { name: "العربية", text: "هل تحتاج إلى مترجم؟ لا تتردد في طلبه من السكرتارية.", rtl: true },
+        fa: { name: "فارسی", text: "به مترجم نیاز دارید؟ لطفاً از دبیرخانه درخواست کنید.", rtl: true },
+        hi: { name: "हिन्दी", text: "क्या आपको दुभाषिये की आवश्यकता है? कृपया कार्यालय से अनुरोध करने में संकोच न करें।" },
+        zh: { name: "中文", text: "需要口译员吗？欢迎向秘书处申请。" },
+        ja: { name: "日本語", text: "通訳が必要ですか？お気軽に事務局までお申し付けください。" },
+        ko: { name: "한국어", text: "통역이 필요하신가요? 사무실에 편하게 요청해 주세요." },
+        vi: { name: "Tiếng Việt", text: "Bạn cần thông dịch viên? Đừng ngần ngại yêu cầu tại văn phòng thư ký." }
+      };
+
+      var messageEl = document.getElementById("message");
+      var playEl = document.getElementById("play");
+      var langsEl = document.getElementById("langs");
+      var synth = window.speechSynthesis;
+      var current = "fr";
+
+      function detectLang() {
+        var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "fr"];
+        for (var i = 0; i < prefs.length; i++) {
+          var code = String(prefs[i]).toLowerCase().split("-")[0];
+          if (MESSAGES[code]) return code;
+        }
+        return "fr";
+      }
+
+      function pickVoice(lang) {
+        if (!synth) return null;
+        var voices = synth.getVoices();
+        var match = null;
+        for (var i = 0; i < voices.length; i++) {
+          var v = voices[i].lang.toLowerCase().replace("_", "-");
+          if (v === lang || v.indexOf(lang + "-") === 0) {
+            if (!match || voices[i].localService) match = voices[i];
+          }
+        }
+        return match;
+      }
+
+      function speak() {
+        if (!synth) return;
+        synth.cancel();
+        var u = new SpeechSynthesisUtterance(MESSAGES[current].text);
+        u.lang = current;
+        var voice = pickVoice(current);
+        if (voice) u.voice = voice;
+        u.rate = 0.95;
+        synth.speak(u);
+      }
+
+      function render(lang) {
+        current = lang;
+        var m = MESSAGES[lang];
+        document.documentElement.lang = lang;
+        messageEl.textContent = m.text;
+        messageEl.dir = m.rtl ? "rtl" : "ltr";
+        Array.prototype.forEach.call(langsEl.children, function (b) {
+          b.classList.toggle("interpreter__lang--active", b.dataset.lang === lang);
+        });
+      }
+
+      Object.keys(MESSAGES).forEach(function (code) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "interpreter__lang";
+        b.dataset.lang = code;
+        b.lang = code;
+        b.textContent = MESSAGES[code].name;
+        b.addEventListener("click", function () { render(code); speak(); });
+        langsEl.appendChild(b);
+      });
+
+      if (!synth) playEl.hidden = true;
+      playEl.addEventListener("click", speak);
+      if (synth && synth.onvoiceschanged !== undefined) synth.onvoiceschanged = function () {};
+
+      render(detectLang());
+      // Tentative de lecture automatique (bloquée par Safari iOS sans interaction : le bouton ▶︎ prend le relais)
+      try { speak(); } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

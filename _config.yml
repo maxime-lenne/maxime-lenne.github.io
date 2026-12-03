@@ -57,6 +57,7 @@ jekyll-minifier:
   exclude:
     - "robots.txt"
     - "llms.txt"
+    - "interprete/index.html"
 
 # Pagination
 paginate: 5
