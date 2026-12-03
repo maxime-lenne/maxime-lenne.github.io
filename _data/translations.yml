@@ -309,6 +309,9 @@ fr:
     carousels_count: "carrousels"
     slides_count: "slides"
     view: "Voir les slides"
+    slide: "Slide"
+    previous: "Slide précédente"
+    next: "Slide suivante"
 
   contact:
     title: "Contact"
@@ -718,6 +721,9 @@ en:
     carousels_count: "carousels"
     slides_count: "slides"
     view: "View the slides"
+    slide: "Slide"
+    previous: "Previous slide"
+    next: "Next slide"
     language_note: "The carousels are in French."
 
   contact:
