@@ -64,5 +64,14 @@
         {% endif %}
       </li>
     {% endif %}
+    {% if include.item7_text %}
+      <li>
+        {% if include.item7_url %}
+          <a href="{{ include.item7_url }}">{{ include.item7_text }}</a>
+        {% else %}
+          {{ include.item7_text }}
+        {% endif %}
+      </li>
+    {% endif %}
   </ul>
 </div>

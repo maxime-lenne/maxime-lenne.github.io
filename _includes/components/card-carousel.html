@@ -1,0 +1,34 @@
+<!-- Carousel card: one entry of _data/carousels.yml, shown as a mosaic of its first slides -->
+{% assign carousel = include.carousel %}
+{% assign card_lang = include.lang | default: 'fr' %}
+{% assign tc = site.data.translations[card_lang].carousels %}
+{% assign months = site.data.translations[card_lang].blog.months %}
+{% if card_lang == 'en' %}
+  {% assign carousel_title = carousel.title_en | default: carousel.title_fr %}
+  {% assign carousel_description = carousel.description_en | default: carousel.description_fr %}
+{% else %}
+  {% assign carousel_title = carousel.title_fr %}
+  {% assign carousel_description = carousel.description_fr %}
+{% endif %}
+{% assign month_index = carousel.date | date: '%-m' | minus: 1 %}
+{% assign carousel_url = '/linkedin/carousels/' | append: carousel.slug | append: '.html' %}
+{% assign thumb_base = '/assets/images/carousels/' | append: carousel.slug %}
+<li class="carousel-card">
+  <div class="carousel-card__mosaic" aria-hidden="true">
+    <img src="{{ thumb_base | append: '-01.webp' | relative_url }}" alt="" class="carousel-card__slide carousel-card__slide--cover" width="540" height="540" loading="lazy">
+    <img src="{{ thumb_base | append: '-02.webp' | relative_url }}" alt="" class="carousel-card__slide" width="540" height="540" loading="lazy">
+    <img src="{{ thumb_base | append: '-03.webp' | relative_url }}" alt="" class="carousel-card__slide" width="540" height="540" loading="lazy">
+    <img src="{{ thumb_base | append: '-04.webp' | relative_url }}" alt="" class="carousel-card__slide" width="540" height="540" loading="lazy">
+  </div>
+  <div class="carousel-card__body">
+    <p class="carousel-card__meta">
+      <span class="carousel-card__tag">{{ carousel.tag }}</span>
+      <span>{{ months[month_index] | capitalize }} {{ carousel.date | date: '%Y' }} · {{ carousel.slide_count }} {{ tc.slides_count }}</span>
+    </p>
+    <h2 class="carousel-card__title">
+      <a href="{{ carousel_url | relative_url }}" class="carousel-card__link">{{ carousel_title }}</a>
+    </h2>
+    <p class="carousel-card__description">{{ carousel_description }}</p>
+    <p class="carousel-card__more" aria-hidden="true">{{ tc.view }} →</p>
+  </div>
+</li>

@@ -16,6 +16,7 @@ fr:
     projects: "Projets"
     blog: "Articles"
     tools: "Outils"
+    slides: "Slides"
     contact: "Contact"
 
   header:
@@ -300,6 +301,15 @@ fr:
       regularly: "Régulièrement"
       occasionally: "Ponctuellement"
 
+  carousels:
+    hero_badge: "🖼️ Mes slides"
+    title: "Mes carrousels"
+    title_highlight: "LinkedIn, slide par slide"
+    lead: "Retours de conférences, citations, IA et Claude Code : les carrousels que je publie sur LinkedIn, à feuilleter ici."
+    carousels_count: "carrousels"
+    slides_count: "slides"
+    view: "Voir les slides"
+
   contact:
     title: "Contact"
     subtitle: "Discutons de vos projets"
@@ -415,6 +425,7 @@ en:
     projects: "Projects"
     blog: "Articles"
     tools: "Tools"
+    slides: "Slides"
     contact: "Contact"
 
   header:
@@ -698,6 +709,16 @@ en:
       weekly: "Every week"
       regularly: "Regularly"
       occasionally: "Occasionally"
+
+  carousels:
+    hero_badge: "🖼️ My slides"
+    title: "My carousels"
+    title_highlight: "LinkedIn, slide by slide"
+    lead: "Conference recaps, quotes, AI and Claude Code: the carousels I publish on LinkedIn, to browse here."
+    carousels_count: "carousels"
+    slides_count: "slides"
+    view: "View the slides"
+    language_note: "The carousels are in French."
 
   contact:
     title: "Contact"
