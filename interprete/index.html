@@ -21,6 +21,7 @@ sitemap: false
     .interpreter__play { width: 96px; height: 96px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 40px; cursor: pointer; display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
     .interpreter__play:active { transform: scale(.96); }
     .interpreter__play[hidden] { display: none; }
+    .interpreter__play--speaking { background: #dc2626; }
     .interpreter__langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
     .interpreter__lang { border: 1px solid var(--border); background: var(--card); color: var(--fg); border-radius: 999px; padding: 8px 14px; font-size: 15px; cursor: pointer; }
     .interpreter__lang--active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
@@ -33,7 +34,7 @@ sitemap: false
     <button class="interpreter__play" id="play" type="button" aria-label="Écouter">▶︎</button>
     <nav class="interpreter__langs" id="langs" aria-label="Langues"></nav>
   </main>
-  <script>
+  <script data-cfasync="false">
     (function () {
       var MESSAGES = {
         fr: { name: "Français", text: "Besoin d'un interprète ? N'hésitez pas à en solliciter un auprès du secrétariat." },
@@ -55,8 +56,20 @@ sitemap: false
         zh: { name: "中文", text: "需要口译员吗？欢迎向秘书处申请。" },
         ja: { name: "日本語", text: "通訳が必要ですか？お気軽に事務局までお申し付けください。" },
         ko: { name: "한국어", text: "통역이 필요하신가요? 사무실에 편하게 요청해 주세요." },
-        vi: { name: "Tiếng Việt", text: "Bạn cần thông dịch viên? Đừng ngần ngại yêu cầu tại văn phòng thư ký." }
+        vi: { name: "Tiếng Việt", text: "Bạn cần thông dịch viên? Đừng ngần ngại yêu cầu tại văn phòng thư ký." },
+        // Langues africaines : aucune voix de synthèse sur les téléphones -> audio enregistré (voir AUDIO).
+        // Traductions À FAIRE VALIDER par un locuteur natif.
+        rw: { name: "Ikinyarwanda", text: "Ukeneye umusemuzi? Ntutinye kumusaba mu bunyamabanga.", noTts: true },
+        ln: { name: "Lingála", text: "Ozali na mposa ya mobongoli monoko? Kobanga te, senga ye na secrétariat.", noTts: true },
+        ff: { name: "Pular / Peul", text: "A haajii ko pirtoowo? Wata a hulu naamnaade mo ka sekereteriya.", noTts: true },
+        sus: { name: "Sosoxui / Soussou", text: "I mako na kanbalɔ ra? I nama gaxu, a maxɔrin sekereteri yi.", noTts: true },
+        emk: { name: "Maninka / Malinké", text: "I mako bɛ kanbayɛlɛmabaa la wa? I kana siran, a ɲinin sekereteri la.", noTts: true }
       };
+
+      // Enregistrements audio optionnels (prioritaires sur la synthèse vocale).
+      // Déposer le fichier dans /interprete/audio/ puis l'ajouter ici, ex. rw: "audio/rw.mp3"
+      var AUDIO = {};
+      var ALIASES = { fuf: "ff", ful: "ff", fuc: "ff", kin: "rw", lin: "ln", man: "emk", mku: "emk", mnk: "emk", msc: "emk" };
 
       var messageEl = document.getElementById("message");
       var playEl = document.getElementById("play");
@@ -68,6 +81,7 @@ sitemap: false
         var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "fr"];
         for (var i = 0; i < prefs.length; i++) {
           var code = String(prefs[i]).toLowerCase().split("-")[0];
+          code = ALIASES[code] || code;
           if (MESSAGES[code]) return code;
         }
         return "fr";
@@ -86,15 +100,51 @@ sitemap: false
         return match;
       }
 
+      var audioEl = null;
+
+      function setSpeaking(on) {
+        playEl.classList.toggle("interpreter__play--speaking", on);
+        playEl.textContent = on ? "■" : "▶︎";
+      }
+
+      function stop() {
+        if (audioEl) { audioEl.pause(); audioEl = null; }
+        if (synth) synth.cancel();
+        setSpeaking(false);
+      }
+
+      function isPlaying() {
+        return (audioEl && !audioEl.paused) || (synth && (synth.speaking || synth.pending));
+      }
+
       function speak() {
-        if (!synth) return;
-        synth.cancel();
+        if (AUDIO[current]) {
+          audioEl = new Audio(AUDIO[current]);
+          audioEl.onended = audioEl.onerror = function () { setSpeaking(false); };
+          setSpeaking(true);
+          audioEl.play().catch(function () { setSpeaking(false); });
+          return;
+        }
+        if (!synth || MESSAGES[current].noTts) return;
         var u = new SpeechSynthesisUtterance(MESSAGES[current].text);
         u.lang = current;
         var voice = pickVoice(current);
         if (voice) u.voice = voice;
         u.rate = 0.95;
+        u.onend = u.onerror = function () { setSpeaking(false); };
+        setSpeaking(true);
+        // Appel synchrone dans le geste utilisateur (obligatoire sur iOS)
         synth.speak(u);
+        if (synth.paused) synth.resume();
+      }
+
+      function toggle() {
+        if (isPlaying()) { stop(); return; }
+        speak();
+      }
+
+      function canPlay(lang) {
+        return !!AUDIO[lang] || (!!synth && !MESSAGES[lang].noTts);
       }
 
       function render(lang) {
@@ -103,6 +153,7 @@ sitemap: false
         document.documentElement.lang = lang;
         messageEl.textContent = m.text;
         messageEl.dir = m.rtl ? "rtl" : "ltr";
+        playEl.hidden = !canPlay(lang);
         Array.prototype.forEach.call(langsEl.children, function (b) {
           b.classList.toggle("interpreter__lang--active", b.dataset.lang === lang);
         });
@@ -115,17 +166,20 @@ sitemap: false
         b.dataset.lang = code;
         b.lang = code;
         b.textContent = MESSAGES[code].name;
-        b.addEventListener("click", function () { render(code); speak(); });
+        b.addEventListener("click", function () {
+          stop();
+          render(code);
+          // Lecture différée pour laisser cancel() se terminer (bug iOS si speak suit immédiatement cancel)
+          if (canPlay(code)) setTimeout(speak, 120);
+        });
         langsEl.appendChild(b);
       });
 
-      if (!synth) playEl.hidden = true;
-      playEl.addEventListener("click", speak);
-      if (synth && synth.onvoiceschanged !== undefined) synth.onvoiceschanged = function () {};
+      playEl.addEventListener("click", toggle);
+      // Précharge la liste des voix (asynchrone sur Chrome/Android)
+      if (synth) { synth.getVoices(); if ("onvoiceschanged" in synth) synth.onvoiceschanged = function () { synth.getVoices(); }; }
 
       render(detectLang());
-      // Tentative de lecture automatique (bloquée par Safari iOS sans interaction : le bouton ▶︎ prend le relais)
-      try { speak(); } catch (e) {}
     })();
   </script>
 </body>
