@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.8.0](https://github.com/maxime-lenne/maxime-lenne.github.io/compare/v1.7.0...v1.8.0) (2026-12-03)
+
+### ✨ Features
+
+* Add multilingual interpreter notice page (/interprete/) ([0f4fc79](https://github.com/maxime-lenne/maxime-lenne.github.io/commit/0f4fc79a525fcc27dcdadb7b94d21840fd5279ed))
+
 ## [1.7.0](https://github.com/maxime-lenne/maxime-lenne.github.io/compare/v1.6.0...v1.7.0) (2026-11-10)
 
 ### ✨ Features
