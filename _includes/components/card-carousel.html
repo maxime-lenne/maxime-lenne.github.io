@@ -1,4 +1,6 @@
-<!-- Carousel card: one entry of _data/carousels.yml, shown as a mosaic of its first slides -->
+<!-- Carousel card: one entry of _data/carousels.yml. The viewer shows one slide at a time:
+     swipe or scroll it sideways, or use the previous/next buttons (assets/js/main.js, CarouselViewer).
+     Only the "view the slides" link opens the carousel page. -->
 {% assign carousel = include.carousel %}
 {% assign card_lang = include.lang | default: 'fr' %}
 {% assign tc = site.data.translations[card_lang].carousels %}
@@ -12,23 +14,34 @@
 {% endif %}
 {% assign month_index = carousel.date | date: '%-m' | minus: 1 %}
 {% assign carousel_url = '/linkedin/carousels/' | append: carousel.slug | append: '.html' %}
-{% assign thumb_base = '/assets/images/carousels/' | append: carousel.slug %}
+{% assign thumb_base = '/assets/images/carousels/' | append: carousel.slug | append: '-' %}
 <li class="carousel-card">
-  <div class="carousel-card__mosaic" aria-hidden="true">
-    <img src="{{ thumb_base | append: '-01.webp' | relative_url }}" alt="" class="carousel-card__slide carousel-card__slide--cover" width="540" height="540" loading="lazy">
-    <img src="{{ thumb_base | append: '-02.webp' | relative_url }}" alt="" class="carousel-card__slide" width="540" height="540" loading="lazy">
-    <img src="{{ thumb_base | append: '-03.webp' | relative_url }}" alt="" class="carousel-card__slide" width="540" height="540" loading="lazy">
-    <img src="{{ thumb_base | append: '-04.webp' | relative_url }}" alt="" class="carousel-card__slide" width="540" height="540" loading="lazy">
+  <div class="carousel-card__viewer" data-carousel-viewer>
+    <ul class="carousel-card__track" tabindex="0" aria-label="{{ carousel_title }} · {{ carousel.slide_count }} {{ tc.slides_count }}">
+      {% for n in (1..carousel.slide_count) %}
+      {% assign slide_number = n | prepend: '0' | slice: -2, 2 %}
+      <li class="carousel-card__slide">
+        <img src="{{ thumb_base | append: slide_number | append: '.webp' | relative_url }}"
+             alt="{{ tc.slide }} {{ n }} / {{ carousel.slide_count }}" class="carousel-card__image"
+             width="540" height="540"{% if n > 1 %} loading="lazy"{% endif %} draggable="false">
+      </li>
+      {% endfor %}
+    </ul>
+    <button type="button" class="carousel-card__nav carousel-card__nav--prev" data-carousel-prev aria-label="{{ tc.previous }}" hidden>
+      <span aria-hidden="true">‹</span>
+    </button>
+    <button type="button" class="carousel-card__nav carousel-card__nav--next" data-carousel-next aria-label="{{ tc.next }}" hidden>
+      <span aria-hidden="true">›</span>
+    </button>
+    <p class="carousel-card__counter" data-carousel-counter aria-hidden="true">1 / {{ carousel.slide_count }}</p>
   </div>
   <div class="carousel-card__body">
     <p class="carousel-card__meta">
       <span class="carousel-card__tag">{{ carousel.tag }}</span>
       <span>{{ months[month_index] | capitalize }} {{ carousel.date | date: '%Y' }} · {{ carousel.slide_count }} {{ tc.slides_count }}</span>
     </p>
-    <h2 class="carousel-card__title">
-      <a href="{{ carousel_url | relative_url }}" class="carousel-card__link">{{ carousel_title }}</a>
-    </h2>
+    <h2 class="carousel-card__title">{{ carousel_title }}</h2>
     <p class="carousel-card__description">{{ carousel_description }}</p>
-    <p class="carousel-card__more" aria-hidden="true">{{ tc.view }} →</p>
+    <a href="{{ carousel_url | relative_url }}" class="carousel-card__link">{{ tc.view }}<span class="sr-only"> – {{ carousel_title }}</span> →</a>
   </div>
 </li>

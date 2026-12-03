@@ -154,9 +154,11 @@ as a PNG with headless Chrome and builds the PDF from those images. The browser'
 frame around the gradient text. The folder is excluded from the sitemap.
 
 The carousels are listed on `/slides/` (`slides.html`) and `/en/slides/` (`en/slides.html`), from
-`_data/carousels.yml` (newest first). Each card (`_includes/components/card-carousel.html`) shows a mosaic of the first
-4 slides, read from `assets/images/carousels/<slug>-01.webp` to `-04.webp` (540×540 captures), and links to the
-carousel page. To publish a new carousel, add its entry to `_data/carousels.yml` and its 4 thumbnails.
+`_data/carousels.yml` (newest first). Each card (`_includes/components/card-carousel.html`) shows one slide at a
+time: swipe or scroll sideways, or use the previous/next buttons (`CarouselViewer` in `assets/js/main.js`). Only the
+"view the slides" link opens the carousel page. Slides are read from `assets/images/carousels/<slug>-01.webp`,
+`-02.webp`… (540×540 captures). To publish a new carousel, add its entry to `_data/carousels.yml` and one thumbnail
+per slide.
 
 ### CV PDF
 
