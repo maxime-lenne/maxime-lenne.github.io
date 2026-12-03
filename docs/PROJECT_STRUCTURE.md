@@ -153,6 +153,11 @@ Export it with `linkedin/carousels/export-pdf.sh linkedin/carousels/<carousel>.h
 as a PNG with headless Chrome and builds the PDF from those images. The browser's own print to PDF draws a hairline
 frame around the gradient text. The folder is excluded from the sitemap.
 
+The carousels are listed on `/slides/` (`slides.html`) and `/en/slides/` (`en/slides.html`), from
+`_data/carousels.yml` (newest first). Each card (`_includes/components/card-carousel.html`) shows a mosaic of the first
+4 slides, read from `assets/images/carousels/<slug>-01.webp` to `-04.webp` (540×540 captures), and links to the
+carousel page. To publish a new carousel, add its entry to `_data/carousels.yml` and its 4 thumbnails.
+
 ### CV PDF
 
 `_layouts/cv-print.html` builds an A4 CV from the Notion data (rows with the Print box, see
