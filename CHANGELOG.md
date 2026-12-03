@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.8.1](https://github.com/maxime-lenne/maxime-lenne.github.io/compare/v1.8.0...v1.8.1) (2026-12-03)
+
+### 🐛 Bug Fixes
+
+* Fix interpreter page play button and add African languages ([8dd35eb](https://github.com/maxime-lenne/maxime-lenne.github.io/commit/8dd35eb45919687ee4fc8b4684bc85192874ec6e))
+
 ## [1.8.0](https://github.com/maxime-lenne/maxime-lenne.github.io/compare/v1.7.0...v1.8.0) (2026-12-03)
 
 ### ✨ Features
