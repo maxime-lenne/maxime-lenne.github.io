@@ -1,5 +1,6 @@
 <!-- Carousel card: one entry of _data/carousels.yml. The viewer shows one slide at a time:
      swipe or scroll it sideways, or use the previous/next buttons (assets/js/main.js, CarouselViewer).
+     The slides carry their own page number, so the viewer has no counter of its own.
      Only the "view the slides" link opens the carousel page. -->
 {% assign carousel = include.carousel %}
 {% assign card_lang = include.lang | default: 'fr' %}
@@ -33,7 +34,6 @@
     <button type="button" class="carousel-card__nav carousel-card__nav--next" data-carousel-next aria-label="{{ tc.next }}" hidden>
       <span aria-hidden="true">›</span>
     </button>
-    <p class="carousel-card__counter" data-carousel-counter aria-hidden="true">1 / {{ carousel.slide_count }}</p>
   </div>
   <div class="carousel-card__body">
     <p class="carousel-card__meta">
