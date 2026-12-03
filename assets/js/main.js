@@ -231,7 +231,7 @@
 
   // ===== CAROUSEL VIEWER (slides page cards) =====
   // The track is a horizontal scroll-snap list, so swipe and trackpad already work without JS.
-  // This adds the previous/next buttons and keeps the "n / total" counter in sync.
+  // This adds the previous/next buttons and disables them at both ends.
   class CarouselViewer {
     constructor() {
       this.init();
@@ -245,7 +245,6 @@
       const track = viewer.querySelector('.carousel-card__track');
       const prev = viewer.querySelector('[data-carousel-prev]');
       const next = viewer.querySelector('[data-carousel-next]');
-      const counter = viewer.querySelector('[data-carousel-counter]');
       if (!track || !prev || !next) return;
 
       const total = track.children.length;
@@ -258,7 +257,6 @@
         const index = currentIndex();
         prev.disabled = index <= 0;
         next.disabled = index >= total - 1;
-        if (counter) counter.textContent = `${index + 1} / ${total}`;
       };
 
       prev.hidden = false;

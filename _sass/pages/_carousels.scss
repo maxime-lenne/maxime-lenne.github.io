@@ -97,20 +97,30 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    padding: 0 0 3px;
-    font-size: 28px;
+    width: 28px;
+    height: 28px;
+    padding: 0 0 2px;
+    font-size: 18px;
     line-height: 1;
-    color: #fff;
-    background: rgba(15, 23, 42, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(15, 23, 42, 0.45);
+    border: 0;
     border-radius: 50%;
     cursor: pointer;
+    opacity: 0.6;
     transform: translateY(-50%);
     transition: background-color 0.2s ease, opacity 0.2s ease;
 
-    &:hover {
+    // Larger invisible touch target than the visible dot
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+    }
+
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
       background: rgba(var(--color-primary-rgb), 0.85);
     }
 
@@ -129,26 +139,12 @@
     }
 
     &--prev {
-      left: var(--space-sm);
+      left: 6px;
     }
 
     &--next {
-      right: var(--space-sm);
+      right: 6px;
     }
-  }
-
-  &__counter {
-    position: absolute;
-    right: var(--space-sm);
-    bottom: var(--space-sm);
-    margin: 0;
-    padding: 2px 10px;
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: #fff;
-    background: rgba(15, 23, 42, 0.7);
-    border-radius: 999px;
-    pointer-events: none;
   }
 
   &__body {
