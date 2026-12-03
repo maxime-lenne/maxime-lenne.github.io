@@ -1,6 +1,6 @@
 # LinkedIn carousels shown on /slides/ and /en/slides/, newest first.
 # Each entry points to a standalone page in linkedin/carousels/<slug>.html.
-# Thumbnails: assets/images/carousels/<slug>-01.webp to -04.webp (540×540 captures of the first 4 slides).
+# Thumbnails: assets/images/carousels/<slug>-01.webp, -02.webp… one 540×540 capture per slide (slide_count of them).
 - slug: "tech-rocks-summit-2026-citations"
   date: 2026-12-03
   slide_count: 12
