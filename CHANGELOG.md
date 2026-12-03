@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.9.0](https://github.com/maxime-lenne/maxime-lenne.github.io/compare/v1.8.1...v1.9.0) (2026-12-03)
+
+### ✨ Features
+
+* Add a slides page listing the LinkedIn carousels ([76ab07c](https://github.com/maxime-lenne/maxime-lenne.github.io/commit/76ab07c32450c923f46acb07e4d90bd570466c16))
+
 ## [1.8.1](https://github.com/maxime-lenne/maxime-lenne.github.io/compare/v1.8.0...v1.8.1) (2026-12-03)
 
 ### 🐛 Bug Fixes
