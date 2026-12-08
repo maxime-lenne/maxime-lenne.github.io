@@ -9,5 +9,5 @@ date: 2026-12-03
 tag: "Tech.Rocks Summit 2026"
 slide_count: 12
 # URL of the LinkedIn post that published this carousel (buttons are hidden while empty)
-linkedin_url: ""
+linkedin_url: "https://www.linkedin.com/posts/maximelenne_teh-rocks-summit-2026-citations-activity-7534533618161876992-Ydv6"
 ---

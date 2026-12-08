@@ -9,5 +9,5 @@ date: 2026-10-26
 tag: "Nord Star Product"
 slide_count: 13
 # URL of the LinkedIn post that published this carousel (buttons are hidden while empty)
-linkedin_url: ""
+linkedin_url: "https://www.linkedin.com/posts/maximelenne_lia-acc%C3%A9l%C3%A8re-tout-lhumain-garde-le-choix-activity-7520763929975787520-YQsW"
 ---
