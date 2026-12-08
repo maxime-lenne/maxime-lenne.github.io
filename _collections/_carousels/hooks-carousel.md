@@ -9,5 +9,5 @@ date: 2026-03-18
 tag: "Claude Code"
 slide_count: 8
 # URL of the LinkedIn post that published this carousel (buttons are hidden while empty)
-linkedin_url: ""
+linkedin_url: "https://www.linkedin.com/posts/maximelenne_les-agents-vous-notifient-avec-les-hooks-activity-7439577558867857409-eFam"
 ---
