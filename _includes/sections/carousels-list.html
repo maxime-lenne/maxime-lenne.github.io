@@ -1,4 +1,5 @@
-<!-- Slides page: LinkedIn carousels from _data/carousels.yml, as a mosaic of cards -->
+<!-- Carousels index (/contents/linkedin/carousels/): the carousels collection, newest first, as cards -->
+{% assign carousels = site.carousels | sort: "date" | reverse %}
 {% assign lang = page.lang | default: site.default_lang | default: 'fr' %}
 {% assign t = site.data.translations[lang].carousels %}
 <section class="section section--hero section--hero-compact carousels-page__hero">
@@ -7,7 +8,7 @@
       {% include components/badge.html text=t.hero_badge %}
       {% include components/title-hero.html main_text=t.title highlight_text=t.title_highlight %}
       <p class="section__description">{{ t.lead }}</p>
-      <p class="carousels-page__meta">{{ site.data.carousels.size }} {{ t.carousels_count }}</p>
+      <p class="carousels-page__meta">{{ carousels.size }} {{ t.carousels_count }}</p>
       {% if t.language_note %}<p class="carousels-page__note">{{ t.language_note }}</p>{% endif %}
     </div>
   </div>
@@ -16,7 +17,7 @@
 <section class="section section--dark carousels-page__list" aria-label="{{ t.title }}">
   <div class="section__container carousels-page__container">
     <ul class="carousels-page__grid">
-      {% for carousel in site.data.carousels %}
+      {% for carousel in carousels %}
         {% include components/card-carousel.html carousel=carousel lang=lang %}
       {% endfor %}
     </ul>

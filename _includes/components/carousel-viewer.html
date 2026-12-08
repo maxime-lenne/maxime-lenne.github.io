@@ -1,0 +1,25 @@
+<!-- Carousel viewer: one slide at a time from assets/images/carousels/<name>-NN.webp.
+     Swipe or scroll it sideways, or use the previous/next buttons (assets/js/main.js, CarouselViewer).
+     The slides carry their own page number, so the viewer has no counter of its own.
+     Params: carousel (a document of the carousels collection), lang, title, large (detail page) -->
+{% assign carousel = include.carousel %}
+{% assign tc = site.data.translations[include.lang].carousels %}
+{% assign thumb_base = '/assets/images/carousels/' | append: carousel.slug | append: '-' %}
+<div class="carousel-viewer{% if include.large %} carousel-viewer--large{% endif %}" data-carousel-viewer>
+  <ul class="carousel-viewer__track" tabindex="0" aria-label="{{ include.title }} · {{ carousel.slide_count }} {{ tc.slides_count }}">
+    {% for n in (1..carousel.slide_count) %}
+    {% assign slide_number = n | prepend: '0' | slice: -2, 2 %}
+    <li class="carousel-viewer__slide">
+      <img src="{{ thumb_base | append: slide_number | append: '.webp' | relative_url }}"
+           alt="{{ tc.slide }} {{ n }} / {{ carousel.slide_count }}" class="carousel-viewer__image"
+           width="1080" height="1080"{% if n > 1 %} loading="lazy"{% elsif include.large %} fetchpriority="high"{% endif %} draggable="false">
+    </li>
+    {% endfor %}
+  </ul>
+  <button type="button" class="carousel-viewer__nav carousel-viewer__nav--prev" data-carousel-prev aria-label="{{ tc.previous }}" hidden>
+    <span aria-hidden="true">‹</span>
+  </button>
+  <button type="button" class="carousel-viewer__nav carousel-viewer__nav--next" data-carousel-next aria-label="{{ tc.next }}" hidden>
+    <span aria-hidden="true">›</span>
+  </button>
+</div>
