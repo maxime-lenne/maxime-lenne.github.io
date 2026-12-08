@@ -86,6 +86,10 @@ collections:
   experiences_en:
     output: true
     permalink: /en/experiences/:slug/
+  # LinkedIn carousels: one page per carousel, sources in linkedin/carousels/<name>.html
+  carousels:
+    output: true
+    permalink: /contents/linkedin/carousels/:name/
   skills:
     output: false  # Collection de données seulement
   educations:
@@ -122,6 +126,12 @@ defaults:
       path: "linkedin"
     values:
       sitemap: false
+  - scope:
+      path: ""
+      type: "carousels"
+    values:
+      layout: "carousel"
+      lang: fr
   - scope:
       path: ""
       type: "posts"

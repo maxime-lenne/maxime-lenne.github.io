@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{% comment %}
+  Carousel page (/contents/linkedin/carousels/<name>/): the slides as large as the screen allows,
+  the PDF download and the LinkedIn post. The raw HTML in linkedin/carousels/ only serves the PDF export.
+{% endcomment %}
+{% assign lang = page.lang | default: 'fr' %}
+{% assign tc = site.data.translations[lang].carousels %}
+{% assign months = site.data.translations[lang].blog.months %}
+{% assign month_index = page.date | date: '%-m' | minus: 1 %}
+{% assign pdf_url = '/assets/carousels/' | append: page.slug | append: '.pdf' %}
+{% assign index_url = '/contents/linkedin/carousels/' %}
+<article class="section section--dark carousel-page">
+  <div class="section__container carousel-page__container">
+    <a href="{{ index_url | relative_url }}" class="carousel-page__back">← {{ tc.back }}</a>
+    <header class="carousel-page__header">
+      <p class="carousel-card__meta">
+        <span class="carousel-card__tag">{{ page.tag }}</span>
+        <span>{{ months[month_index] | capitalize }} {{ page.date | date: '%Y' }} · {{ page.slide_count }} {{ tc.slides_count }}</span>
+      </p>
+      <h1 class="carousel-page__title">{{ page.title }}</h1>
+    </header>
+
+    {% include components/carousel-viewer.html carousel=page lang=lang title=page.title large=true %}
+
+    <div class="carousel-page__body">
+      <p class="carousel-page__description">{{ page.description }}</p>
+      <div class="carousel-page__actions">
+        {% include components/cta-button.html url=pdf_url text=tc.download_pdf icon="download" style="primary" download=true %}
+        {% assign share_url = page.url | absolute_url %}
+        {% include components/carousel-linkedin.html carousel=page lang=lang share_url=share_url %}
+      </div>
+      {% if page.linkedin_url and page.linkedin_url != '' %}<p class="carousel-page__hint">{{ tc.linkedin_hint }}</p>{% endif %}
+    </div>
+  </div>
+</article>
+
+{% include sections/final-cta-section.html %}

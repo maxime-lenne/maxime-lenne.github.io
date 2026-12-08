@@ -1,4 +1,4 @@
-.PHONY: help install build serve clean watch production deploy test lint optimize cv
+.PHONY: help install build serve clean watch production deploy test lint optimize cv carousels
 
 # Variables d'environnement Notion
 ENV_VARS = NOTION_TOKEN=$(shell cat .env 2>/dev/null | grep NOTION_TOKEN | cut -d '=' -f2) \
@@ -42,6 +42,10 @@ clean: ## Nettoyer tous les fichiers générés
 watch: ## Construire et surveiller les changements
 	@echo "👀 Surveillance des changements..."
 	bundle exec jekyll build --watch
+
+carousels: ## Exporter les carrousels LinkedIn en PDF (assets/carousels/) et leurs images de slides
+	scripts/export-carousels.sh assets/carousels --images
+	@echo "✅ Carrousels exportés : PDF dans assets/carousels/, images dans assets/images/carousels/"
 
 cv: ## Exporter le CV en PDF (FR/EN, visuel et ATS) depuis Notion vers assets/cv/
 	@echo "📄 Export du CV..."

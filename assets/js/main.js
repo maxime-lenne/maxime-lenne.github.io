@@ -229,7 +229,7 @@
     }
   }
 
-  // ===== CAROUSEL VIEWER (slides page cards) =====
+  // ===== CAROUSEL VIEWER (carousels index cards and carousel pages) =====
   // The track is a horizontal scroll-snap list, so swipe and trackpad already work without JS.
   // This adds the previous/next buttons and disables them at both ends.
   class CarouselViewer {
@@ -242,7 +242,7 @@
     }
 
     setup(viewer) {
-      const track = viewer.querySelector('.carousel-card__track');
+      const track = viewer.querySelector('.carousel-viewer__track');
       const prev = viewer.querySelector('[data-carousel-prev]');
       const next = viewer.querySelector('[data-carousel-next]');
       if (!track || !prev || !next) return;

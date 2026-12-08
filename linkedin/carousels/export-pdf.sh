@@ -1,14 +1,27 @@
 #!/usr/bin/env bash
-# Export a carousel to a PDF made of one PNG per slide (macOS, Google Chrome).
+# Export a carousel to a PDF made of one PNG per slide (Google Chrome, macOS or Linux).
 #
 # Chrome's vector PDF draws a hairline frame around gradient text (background-clip: text)
 # next to the radial background blobs. Rasterizing each slide avoids it, and LinkedIn
 # shows carousel pages as images anyway.
 #
 # Usage: linkedin/carousels/export-pdf.sh linkedin/carousels/<carousel>.html [output.pdf]
+#   SLIDES_DIR=<dir>  also keep the slide captures there, as <carousel>-01.png, -02.png…
+# All carousels at once, as the deploy workflow does: scripts/export-carousels.sh
 set -euo pipefail
 
-CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
+if [ -z "${CHROME:-}" ]; then
+  for candidate in "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" google-chrome google-chrome-stable chromium; do
+    if [ -x "$candidate" ] || command -v "$candidate" >/dev/null 2>&1; then
+      CHROME="$candidate"
+      break
+    fi
+  done
+fi
+if [ -z "${CHROME:-}" ]; then
+  echo "Google Chrome not found, set CHROME" >&2
+  exit 1
+fi
 SIZE=1080
 
 src="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
@@ -32,6 +45,10 @@ for i in $(seq 1 "$slides"); do
     --window-size="$SIZE,$SIZE" --screenshot="$work/slide-$i.png" \
     "file://$dir/.export-$name.html" 2>/dev/null
   pages="$pages<img src=\"slide-$i.png\">"
+  if [ -n "${SLIDES_DIR:-}" ]; then
+    mkdir -p "$SLIDES_DIR"
+    cp "$work/slide-$i.png" "$SLIDES_DIR/$name-$(printf '%02d' "$i").png"
+  fi
 done
 
 cat > "$work/pages.html" <<EOF
