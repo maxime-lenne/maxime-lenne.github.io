@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.10.0](https://github.com/maxime-lenne/maxime-lenne.github.io/compare/v1.9.0...v1.10.0) (2026-12-08)
+
+### ✨ Features
+
+* Give each LinkedIn carousel its own page and build the PDFs in CI ([a601abc](https://github.com/maxime-lenne/maxime-lenne.github.io/commit/a601abcbc97c30c3a891d0f8ef7e170de7b5bb12))
+
 ## [1.9.0](https://github.com/maxime-lenne/maxime-lenne.github.io/compare/v1.8.1...v1.9.0) (2026-12-03)
 
 ### ✨ Features
