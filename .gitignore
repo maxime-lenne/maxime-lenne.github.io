@@ -81,3 +81,7 @@ _data/notion_*.yaml
 
 # CV PDFs: built by scripts/export-cv.sh (make cv locally, the deploy workflow in production)
 assets/cv/
+
+# LinkedIn carousel PDFs: built by scripts/export-carousels.sh (make carousels locally, the deploy workflow in production)
+assets/carousels/
+linkedin/carousels/*.pdf

@@ -61,6 +61,9 @@ jobs:
       - name: Export CV PDFs
         # Prints /cv/print/ pages (FR/EN, visual and ATS) to _site/assets/cv/ with the runner's Chrome
         run: scripts/export-cv.sh _site
+      - name: Export LinkedIn carousel PDFs
+        # One PDF per linkedin/carousels/*.html (template excepted), downloaded from each carousel page
+        run: scripts/export-carousels.sh _site/assets/carousels
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v3

@@ -149,16 +149,24 @@ en/resume.md      → /en/resume/
 ### LinkedIn carousels
 
 Each carousel in `linkedin/carousels/` is a standalone HTML page built from `template.html`, with 1080×1080 slides.
-Export it with `linkedin/carousels/export-pdf.sh linkedin/carousels/<carousel>.html`: the script captures each slide
-as a PNG with headless Chrome and builds the PDF from those images. The browser's own print to PDF draws a hairline
-frame around the gradient text. The folder is excluded from the sitemap.
+That HTML is only the source of the PDF export: it carries `noindex` and is excluded from the sitemap.
 
-The carousels are listed on `/slides/` (`slides.html`) and `/en/slides/` (`en/slides.html`), from
-`_data/carousels.yml` (newest first). Each card (`_includes/components/card-carousel.html`) shows one slide at a
-time: swipe or scroll sideways, or use the previous/next buttons (`CarouselViewer` in `assets/js/main.js`). Only the
-"view the slides" link opens the carousel page. Slides are read from `assets/images/carousels/<slug>-01.webp`,
-`-02.webp`… (540×540 captures). To publish a new carousel, add its entry to `_data/carousels.yml` and one thumbnail
-per slide.
+- **Pages**: the `carousels` collection (`_collections/_carousels/<name>.md`, same name as the HTML) gives one page per
+  carousel at `/contents/linkedin/carousels/<name>/` (`_layouts/carousel.html`): the slides as large as the screen
+  allows, the PDF download and the LinkedIn post (`linkedin_url`, links hidden while empty). The index is
+  `/contents/linkedin/carousels/` (`contents/linkedin/carousels/index.html`, EN in `en/contents/…`); `/slides/`
+  redirects there. Detail pages are French only, like the carousels.
+- **Viewer**: `_includes/components/carousel-viewer.html` shows one slide at a time (swipe, trackpad, previous/next
+  buttons from `CarouselViewer` in `assets/js/main.js`). Slides are `assets/images/carousels/<name>-01.webp`,
+  `-02.webp`… (1080×1080).
+- **PDF**: `scripts/export-carousels.sh` exports every carousel with headless Chrome (`linkedin/carousels/export-pdf.sh`
+  captures each slide as a PNG, then builds the PDF from those images: the browser's own print to PDF draws a
+  hairline frame around the gradient text). The deploy workflow runs it after the build, so a new or changed HTML
+  gets its PDF at `/assets/carousels/<name>.pdf` without committing it. Locally: `make carousels`.
+
+To publish a new carousel: add `linkedin/carousels/<name>.html`, its `_collections/_carousels/<name>.md`, and its
+slide images with `make carousels` (runs `scripts/export-carousels.sh --images`, needs `cwebp`), then commit the
+images.
 
 ### CV PDF
 

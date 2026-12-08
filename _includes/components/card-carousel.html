@@ -1,47 +1,29 @@
-<!-- Carousel card: one entry of _data/carousels.yml. The viewer shows one slide at a time:
-     swipe or scroll it sideways, or use the previous/next buttons (assets/js/main.js, CarouselViewer).
-     The slides carry their own page number, so the viewer has no counter of its own.
-     Only the "view the slides" link opens the carousel page. -->
+<!-- Carousel card on the carousels index: the viewer, then title, meta and links.
+     Clicking a slide does nothing: the title and the "view" link open the carousel page. -->
 {% assign carousel = include.carousel %}
 {% assign card_lang = include.lang | default: 'fr' %}
 {% assign tc = site.data.translations[card_lang].carousels %}
 {% assign months = site.data.translations[card_lang].blog.months %}
 {% if card_lang == 'en' %}
-  {% assign carousel_title = carousel.title_en | default: carousel.title_fr %}
-  {% assign carousel_description = carousel.description_en | default: carousel.description_fr %}
+  {% assign carousel_title = carousel.title_en | default: carousel.title %}
+  {% assign carousel_description = carousel.description_en | default: carousel.description %}
 {% else %}
-  {% assign carousel_title = carousel.title_fr %}
-  {% assign carousel_description = carousel.description_fr %}
+  {% assign carousel_title = carousel.title %}
+  {% assign carousel_description = carousel.description %}
 {% endif %}
 {% assign month_index = carousel.date | date: '%-m' | minus: 1 %}
-{% assign carousel_url = '/linkedin/carousels/' | append: carousel.slug | append: '.html' %}
-{% assign thumb_base = '/assets/images/carousels/' | append: carousel.slug | append: '-' %}
 <li class="carousel-card">
-  <div class="carousel-card__viewer" data-carousel-viewer>
-    <ul class="carousel-card__track" tabindex="0" aria-label="{{ carousel_title }} · {{ carousel.slide_count }} {{ tc.slides_count }}">
-      {% for n in (1..carousel.slide_count) %}
-      {% assign slide_number = n | prepend: '0' | slice: -2, 2 %}
-      <li class="carousel-card__slide">
-        <img src="{{ thumb_base | append: slide_number | append: '.webp' | relative_url }}"
-             alt="{{ tc.slide }} {{ n }} / {{ carousel.slide_count }}" class="carousel-card__image"
-             width="540" height="540"{% if n > 1 %} loading="lazy"{% endif %} draggable="false">
-      </li>
-      {% endfor %}
-    </ul>
-    <button type="button" class="carousel-card__nav carousel-card__nav--prev" data-carousel-prev aria-label="{{ tc.previous }}" hidden>
-      <span aria-hidden="true">‹</span>
-    </button>
-    <button type="button" class="carousel-card__nav carousel-card__nav--next" data-carousel-next aria-label="{{ tc.next }}" hidden>
-      <span aria-hidden="true">›</span>
-    </button>
-  </div>
+  {% include components/carousel-viewer.html carousel=carousel lang=card_lang title=carousel_title %}
   <div class="carousel-card__body">
     <p class="carousel-card__meta">
       <span class="carousel-card__tag">{{ carousel.tag }}</span>
       <span>{{ months[month_index] | capitalize }} {{ carousel.date | date: '%Y' }} · {{ carousel.slide_count }} {{ tc.slides_count }}</span>
     </p>
-    <h2 class="carousel-card__title">{{ carousel_title }}</h2>
+    <h2 class="carousel-card__title"><a href="{{ carousel.url | relative_url }}" class="carousel-card__title-link">{{ carousel_title }}</a></h2>
     <p class="carousel-card__description">{{ carousel_description }}</p>
-    <a href="{{ carousel_url | relative_url }}" class="carousel-card__link">{{ tc.view }}<span class="sr-only"> – {{ carousel_title }}</span> →</a>
+    <div class="carousel-card__links">
+      <a href="{{ carousel.url | relative_url }}" class="carousel-card__link">{{ tc.view }}<span class="sr-only"> – {{ carousel_title }}</span> →</a>
+      {% include components/carousel-linkedin.html carousel=carousel lang=card_lang %}
+    </div>
   </div>
 </li>

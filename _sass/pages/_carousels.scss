@@ -1,6 +1,7 @@
-// Slides page (_includes/sections/carousels-list.html) - BEM
-// LinkedIn carousels as a grid of cards, each card a one-slide-at-a-time viewer.
-// The cards come from _includes/components/card-carousel.html.
+// LinkedIn carousels - BEM
+// Index (_includes/sections/carousels-list.html): a grid of cards (_includes/components/card-carousel.html).
+// Detail page (_layouts/carousel.html): the viewer as large as the screen allows.
+// Both use the one-slide-at-a-time viewer (_includes/components/carousel-viewer.html).
 
 .carousels-page {
   &__meta {
@@ -38,19 +39,26 @@
   }
 }
 
-.carousel-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--color-background);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+// One slide at a time: a horizontal scroll-snap track (swipe, trackpad, arrow keys once focused),
+// with previous/next buttons added by assets/js/main.js
+.carousel-viewer {
+  position: relative;
+  background: #0f172a;
 
-  // One slide at a time: a horizontal scroll-snap track (swipe, trackpad, arrow keys once focused),
-  // with previous/next buttons added by assets/js/main.js
-  &__viewer {
-    position: relative;
-    background: #0f172a;
+  // Detail page: the largest square that fits the screen, below the header
+  &--large {
+    width: min(100%, calc(100svh - 120px), 1080px);
+    margin: var(--space-lg) auto 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+
+    @media (max-width: 640px) {
+      // Edge to edge on phones
+      width: calc(100% + 2 * var(--layout-container-padding));
+      max-width: none;
+      margin-inline: calc(-1 * var(--layout-container-padding));
+      border-radius: 0;
+    }
   }
 
   &__track {
@@ -146,6 +154,15 @@
       right: 6px;
     }
   }
+}
+
+.carousel-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
 
   &__body {
     display: flex;
@@ -180,9 +197,31 @@
     color: var(--color-text-primary);
   }
 
-  &__link {
-    align-self: flex-start;
+  &__title-link {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  &__description {
+    flex-grow: 1;
+    margin: var(--space-sm) 0 0;
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm) var(--space-md);
     margin: var(--space-md) 0 0;
+  }
+
+  &__link {
     font-size: var(--text-sm);
     font-weight: 600;
     color: var(--color-primary);
@@ -198,11 +237,105 @@
       border-radius: 2px;
     }
   }
+}
+
+// LinkedIn post and share links (_includes/components/carousel-linkedin.html)
+.carousel-linkedin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+
+    &:hover {
+      color: #0a66c2;
+    }
+
+    &--post {
+      color: #0a66c2;
+    }
+  }
+
+  &__icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+// Detail page (_layouts/carousel.html)
+.carousel-page {
+  // Less top space than a regular section, so the first slide fits a phone screen
+  &.section {
+    padding-top: var(--space-xl);
+
+    @media (max-width: 640px) {
+      padding-top: var(--space-md);
+    }
+  }
+
+  &__container {
+    max-width: 1100px;
+  }
+
+  &__back {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  &__header {
+    margin: var(--space-md) 0 0;
+    text-align: center;
+
+    .carousel-card__meta {
+      justify-content: center;
+    }
+  }
+
+  &__title {
+    margin: var(--space-sm) 0 0;
+    font-size: clamp(1.25rem, 4vw, 2.25rem);
+    line-height: 1.2;
+    color: var(--color-text-primary);
+  }
+
+  &__body {
+    max-width: 720px;
+    margin: var(--space-lg) auto 0;
+    text-align: center;
+  }
 
   &__description {
-    flex-grow: 1;
-    margin: var(--space-sm) 0 0;
+    margin: 0;
     line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    margin: var(--space-lg) 0 0;
+  }
+
+  &__hint {
+    margin: var(--space-sm) 0 0;
+    font-size: var(--text-sm);
     color: var(--color-text-secondary);
   }
 }
