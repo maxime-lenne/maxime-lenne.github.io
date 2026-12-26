@@ -1,0 +1,15 @@
+---
+# Call to action of the email signature (docs/EMAIL_SIGNATURE.md). French copy: the signature has one language.
+# Order: campaign when it is set, then the latest French article, then the default.
+
+# Shown instead of everything else while it is set, e.g. for an event or a launch:
+#   campaign:
+#     eyebrow: "Retrouvez-moi"
+#     title: "Je serai au meetup n8n Lille"
+#     url: "https://..."
+campaign:
+
+default:
+  eyebrow: "Un projet en tête ?"
+  title: "Réserver un rendez-vous"
+  url: "https://calendar.notion.so/meet/maxime-lenne/1h1wbg4ojm"

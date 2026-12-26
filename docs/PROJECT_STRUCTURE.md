@@ -52,6 +52,7 @@ maxime-lenne-website/
 │   ├── ADRs/                       # Architecture decision records
 │   ├── PRDs/                       # Product requirement documents
 │   ├── ENVIRONMENT_VARIABLES.md    # Environment variables
+│   ├── EMAIL_SIGNATURE.md          # Email signature and its dynamic call to action
 │   ├── FEATURES.md                 # Epics and user stories
 │   ├── TASKS.md                    # Task tracking
 │   └── theme/                      # ⏳ Theme extraction docs (pending)
@@ -67,7 +68,9 @@ maxime-lenne-website/
 ├── linkedin/                       # LinkedIn carousel prototypes
 │   └── carousels/                  # One HTML per carousel (from template.html), export-pdf.sh
 ├── pages/                          # Additional static pages
-├── scripts/                        # setup-github, clean-branches, sync-develop, sync_experiences, export-cv
+├── scripts/                        # setup-github, clean-branches, sync-develop, sync_experiences, export-cv,
+│                                   # export-carousels, export-signature-cta
+├── signature/                      # Call to action of the email signature: redirect and image source
 ├── _config.yml                     # Jekyll main configuration
 ├── _config.dev.yml                 # Development overrides
 ├── _config_prod.yml                # Production overrides

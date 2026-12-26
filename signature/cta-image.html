@@ -1,0 +1,32 @@
+---
+# Source of /signature/cta.png, captured by scripts/export-signature-cta.sh (400×84 CSS pixels)
+layout: null
+permalink: /signature/cta-image/
+sitemap: false
+---
+{% include signature-cta.html %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>{{ cta_title | escape }}</title>
+  <style>
+    @font-face { font-family: Inter; font-weight: 600; src: url("/assets/fonts/inter/inter-600.ttf"); }
+    @font-face { font-family: Inter; font-weight: 700; src: url("/assets/fonts/inter/inter-700.ttf"); }
+    html, body { margin: 0; background: transparent; }
+    .cta { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 400px; height: 84px; padding: 0 20px; border-radius: 6px; background: #0f172a; font-family: Inter, sans-serif; }
+    .cta__eyebrow { margin: 0 0 6px; color: #60a5fa; font-size: 10px; font-weight: 600; line-height: 12px; letter-spacing: 1.2px; text-transform: uppercase; }
+    .cta__title { display: -webkit-box; margin: 0; overflow: hidden; color: #f8fafc; font-size: 15px; font-weight: 700; line-height: 20px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .cta__arrow { flex: none; }
+  </style>
+</head>
+<body>
+  <div class="cta">
+    <div>
+      <p class="cta__eyebrow">{{ cta_eyebrow | escape }}</p>
+      <p class="cta__title">{{ cta_title | escape }}</p>
+    </div>
+    <svg class="cta__arrow" width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h18m-7-7l7 7l-7 7"/></svg>
+  </div>
+</body>
+</html>
