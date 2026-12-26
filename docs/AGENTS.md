@@ -12,6 +12,7 @@ Complete guide for AI assistants working on this repository.
 | [`TECHNICAL_GUIDE.md`](./TECHNICAL_GUIDE.md) | Implementation | CI/CD, Jekyll, performance, Notion integration |
 | [`NOTION_SETUP.md`](./NOTION_SETUP.md) | Notion CMS | Database schemas, environment variables, Liquid usage |
 | [`ENVIRONMENT_VARIABLES.md`](./ENVIRONMENT_VARIABLES.md) | Config | Environment variables reference |
+| [`EMAIL_SIGNATURE.md`](./EMAIL_SIGNATURE.md) | Email signature | Install it, change its call to action |
 | [`FEATURES.md`](./FEATURES.md) | Features | Epics, user stories, feature status |
 | [`TASKS.md`](./TASKS.md) | Tasks | Task tracking and backlog |
 | [`theme/DESIGN_SYSTEM.md`](./theme/DESIGN_SYSTEM.md) | Design (⏳ pending extraction) | Colors, typography, spacing tokens |

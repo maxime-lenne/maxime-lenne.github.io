@@ -64,6 +64,9 @@ jobs:
       - name: Export LinkedIn carousel PDFs
         # One PDF per linkedin/carousels/*.html (template excepted), downloaded from each carousel page
         run: scripts/export-carousels.sh _site/assets/carousels
+      - name: Export the email signature call to action
+        # Captures /signature/cta-image/ (campaign, latest article or default) to _site/signature/cta.png
+        run: scripts/export-signature-cta.sh _site
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v3

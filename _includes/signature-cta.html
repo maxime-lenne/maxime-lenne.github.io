@@ -1,0 +1,17 @@
+{%- comment -%} Picks the call to action of the email signature: sets cta_eyebrow, cta_title and cta_url. {%- endcomment -%}
+{%- assign cta = site.data.signature.campaign -%}
+{%- assign cta_article = site.posts | where: "lang", "fr" | first -%}
+{%- if cta -%}
+{%- elsif cta_article -%}
+{%- else -%}
+{%- assign cta = site.data.signature.default -%}
+{%- endif -%}
+{%- if cta -%}
+{%- assign cta_eyebrow = cta.eyebrow -%}
+{%- assign cta_title = cta.title -%}
+{%- assign cta_url = cta.url -%}
+{%- else -%}
+{%- assign cta_eyebrow = "Dernier article" -%}
+{%- assign cta_title = cta_article.title -%}
+{%- assign cta_url = cta_article.url | absolute_url -%}
+{%- endif -%}
