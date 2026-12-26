@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.11.0](https://github.com/maxime-lenne/maxime-lenne.github.io/compare/v1.10.0...v1.11.0) (2026-12-26)
+
+### ✨ Features
+
+* Add a dynamic call to action to the email signature ([49b7813](https://github.com/maxime-lenne/maxime-lenne.github.io/commit/49b7813b9b8c24bb0ce1f36f0ecaf5bd46f3e083))
+* Add the role to the email signature ([aea143f](https://github.com/maxime-lenne/maxime-lenne.github.io/commit/aea143ff01aedfb59ff6f4f35a855c72f19e2ec6))
+
 ## [1.10.0](https://github.com/maxime-lenne/maxime-lenne.github.io/compare/v1.9.0...v1.10.0) (2026-12-08)
 
 ### ✨ Features
