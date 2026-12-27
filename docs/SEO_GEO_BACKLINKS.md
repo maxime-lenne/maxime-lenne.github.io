@@ -100,7 +100,8 @@ par page, `lang` sur `<html>`.
 ## Lot 2 — GEO, référencement par les IA (P1, fait)
 
 1. **`robots.txt` explicite (C10).** Fichier Liquid à la racine, qui remplace celui de jekyll-sitemap :
-   - `Allow: /` pour tous, `Disallow` sur `/linkedin/` et `/pages/examples/` ;
+   - `Allow: /` pour tous, `Disallow` sur `/linkedin/`, `/pages/examples/` et la signature email
+     ([`EMAIL_SIGNATURE.md`](EMAIL_SIGNATURE.md)) ;
    - autorisation explicite de `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-User`,
      `Claude-SearchBot`, `PerplexityBot`, `Perplexity-User`, `Google-Extended` et `Applebot-Extended` ;
    - la ligne `Sitemap`.

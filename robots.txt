@@ -3,11 +3,21 @@ layout: null
 permalink: /robots.txt
 sitemap: false
 ---
-# Search engines and AI assistants are welcome to index and cite this site.
+# Search engines and AI assistants are welcome to index and cite this site, except its email signature.
 User-agent: *
 Allow: /
 Disallow: /linkedin/
 Disallow: /pages/examples/
+Disallow: /signature/
+Disallow: /assets/signature.html
+
+# Search engines may read /assets/signature.html only to see its noindex tag: it was online without it before
+User-agent: Googlebot
+User-agent: Bingbot
+Allow: /
+Disallow: /linkedin/
+Disallow: /pages/examples/
+Disallow: /signature/
 
 # AI crawlers, listed explicitly so the intent is unambiguous
 User-agent: GPTBot
@@ -23,5 +33,7 @@ User-agent: Applebot-Extended
 Allow: /
 Disallow: /linkedin/
 Disallow: /pages/examples/
+Disallow: /signature/
+Disallow: /assets/signature.html
 
 Sitemap: {{ '/sitemap.xml' | absolute_url }}
