@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.11.1](https://github.com/maxime-lenne/maxime-lenne.github.io/compare/v1.11.0...v1.11.1) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* Keep robots away from the email signature pages ([d021117](https://github.com/maxime-lenne/maxime-lenne.github.io/commit/d021117a63cc76206e464100a51a7aeac1321f77))
+
 ## [1.11.0](https://github.com/maxime-lenne/maxime-lenne.github.io/compare/v1.10.0...v1.11.0) (2026-12-26)
 
 ### ✨ Features
