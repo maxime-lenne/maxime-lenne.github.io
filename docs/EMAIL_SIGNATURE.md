@@ -31,3 +31,11 @@ Titles are cut after two lines. The image only exists in deployed sites: run `ma
 
 Emails already sent follow the change too, but mail clients may keep the previous image in cache for a while. When a client
 blocks images, the link stays, with the alternative text.
+
+## Kept away from robots
+
+These pages are for the owner only, never for search engines or AI assistants. `robots.txt` disallows `/signature/` and
+`/assets/signature.html`, each page carries a `noindex` meta tag, and the sitemap leaves them out. Googlebot and Bingbot
+may still read `/assets/signature.html`: it was online without `noindex`, and a blocked robot never sees that tag. Once
+the page is out of their results, delete their group from `robots.txt`. Mail clients still load the images: they do not
+read `robots.txt`.
